@@ -9,9 +9,13 @@ const LearnAILogo = "/learnai-logo.svg";
 
 type CreateAccountProps = {
   onGoToSignin?: () => void;
+  onContinueToGoals?: () => void;
 };
 
-export default function CreateAccount({ onGoToSignin }: CreateAccountProps) {
+export default function CreateAccount({
+  onGoToSignin,
+  onContinueToGoals,
+}: CreateAccountProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [agreed, setAgreed] = useState(false);
@@ -34,6 +38,7 @@ export default function CreateAccount({ onGoToSignin }: CreateAccountProps) {
         <div className="flex flex-col gap-3 mb-4">
           <button
             type="button"
+            onClick={onContinueToGoals}
             className="w-full flex items-center justify-center gap-2 bg-violet-600 active:bg-violet-700 transition-colors text-white text-sm font-medium rounded-lg py-3"
           >
             <FcGoogle size={18} className="bg-white rounded-full shrink-0" />
@@ -50,7 +55,13 @@ export default function CreateAccount({ onGoToSignin }: CreateAccountProps) {
 
         <p className="text-xs text-gray-400 text-center mb-6">Or email</p>
 
-        <form className="space-y-4">
+        <form
+          className="space-y-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            onContinueToGoals?.();
+          }}
+        >
           <div>
             <label
               htmlFor="fullName"

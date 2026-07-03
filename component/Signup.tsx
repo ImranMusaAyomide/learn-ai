@@ -8,9 +8,13 @@ const TogetherImg = "/together.svg";
 
 type SignupProps = {
   onCreateAccount?: () => void;
+  onContinueWithGoogle?: () => void;
 };
 
-export default function Signup({ onCreateAccount }: SignupProps) {
+export default function Signup({
+  onCreateAccount,
+  onContinueWithGoogle,
+}: SignupProps) {
   return (
     <div className="min-h-screen w-full flex bg-white">
       {/* Left panel */}
@@ -94,6 +98,7 @@ export default function Signup({ onCreateAccount }: SignupProps) {
             <button
               type="button"
               aria-label="Continue with Google"
+              onClick={onContinueWithGoogle}
               className="w-11 h-11 flex items-center justify-center border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
             >
               <FcGoogle size={18} />
