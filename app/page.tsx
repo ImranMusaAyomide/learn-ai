@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import CreateAccount from "../component/Createaccount";
+import Dashboard from "../component/Dashboard";
 import Signup from "../component/Signup";
 import SelectGoal from "../component/Selectgoal";
 
-type Step = "signup" | "create-account" | "goals";
+type Step = "signup" | "create-account" | "goals" | "dashboard";
 
 export default function Home() {
   const [step, setStep] = useState<Step>("signup");
@@ -22,8 +23,10 @@ export default function Home() {
           onGoToSignin={() => setStep("signup")}
           onContinueToGoals={() => setStep("goals")}
         />
+      ) : step === "dashboard" ? (
+        <Dashboard />
       ) : (
-        <SelectGoal />
+        <SelectGoal onContinueToDashboard={() => setStep("dashboard")} />
       )}
     </div>
   );

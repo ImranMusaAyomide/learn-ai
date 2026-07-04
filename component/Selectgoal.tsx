@@ -49,9 +49,19 @@ const GOALS = [
   },
 ];
 
-export default function SelectGoal() {
+type SelectGoalProps = {
+  onContinueToDashboard?: () => void;
+};
+
+export default function SelectGoal({ onContinueToDashboard }: SelectGoalProps) {
   const [selectedGoal, setSelectedGoal] = useState<string | null>(null);
   const selected = GOALS.find((g) => g.id === selectedGoal);
+
+  const handleContinue = () => {
+    if (selected && onContinueToDashboard) {
+      onContinueToDashboard();
+    }
+  };
 
   return (
     <div className="min-h-screen w-full bg-white flex flex-col">
@@ -166,7 +176,13 @@ export default function SelectGoal() {
           </p>
           <button
             type="button"
-            className="flex items-center justify-center gap-2 bg-violet-600 active:bg-violet-700 hover:bg-violet-700 transition-colors text-white font-medium text-sm rounded-lg px-5 py-2.5 shrink-0"
+            onClick={handleContinue}
+            disabled={!selected}
+            className={`flex items-center justify-center gap-2 transition-colors text-white font-medium text-sm rounded-lg px-5 py-2.5 shrink-0 ${
+              selected
+                ? "bg-violet-600 active:bg-violet-700 hover:bg-violet-700"
+                : "bg-violet-300 cursor-not-allowed"
+            }`}
           >
             Continue to Next
             <FiArrowRight className="w-4 h-4" />
