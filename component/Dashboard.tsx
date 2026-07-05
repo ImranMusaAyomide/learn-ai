@@ -27,13 +27,13 @@ import {
 } from "recharts";
 
 const NAV_ITEMS = [
-  { label: "Dashboard", icon: LayoutGrid, active: true },
-  { label: "Learning RoadMap", icon: Milestone },
-  { label: "My Courses", icon: Flame },
-  { label: "AI Tutor", icon: Timer },
-  { label: "Study Planner", icon: BookOpen },
-  { label: "Analytics Dashboard", icon: Activity },
-  { label: "Certificates", icon: FileCheck2 },
+  { label: "Dashboard", key: "dashboard", icon: LayoutGrid },
+  { label: "Learning RoadMap", key: "learning-roadmap", icon: Milestone },
+  { label: "My Courses", key: "my-courses", icon: Flame },
+  { label: "AI Tutor", key: "ai-tutor", icon: Timer },
+  { label: "Study Planner", key: "study-planner", icon: BookOpen },
+  { label: "Analytics Dashboard", key: "analytics", icon: Activity },
+  { label: "Certificates", key: "certificates", icon: FileCheck2 },
 ];
 
 const CHART_DATA = [
@@ -44,7 +44,13 @@ const CHART_DATA = [
   { day: "Fri", value: 5.5 },
 ];
 
-function Sidebar({ onNavigate }) {
+function Sidebar({
+  onNavigate,
+  activeItem = "dashboard",
+}: {
+  onNavigate?: (view: string) => void;
+  activeItem?: string;
+}) {
   return (
     <div className="flex h-full flex-col">
       <h2 className="text-2xl font-extrabold text-gray-900 px-1 mb-6 hidden lg:block">
@@ -58,16 +64,16 @@ function Sidebar({ onNavigate }) {
             <button
               key={item.label}
               type="button"
-              onClick={onNavigate}
+              onClick={() => onNavigate?.(item.key)}
               className={`w-full flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
-                item.active
+                activeItem === item.key
                   ? "bg-violet-600 text-white"
                   : "text-gray-700 hover:bg-gray-50"
               }`}
             >
               <Icon className="w-4.5 h-4.5 shrink-0" />
               <span className="flex-1 text-left">{item.label}</span>
-              {item.active && (
+              {activeItem === item.key && (
                 <span className="w-2 h-2 rounded-full bg-white/70" />
               )}
             </button>
@@ -145,7 +151,7 @@ function CircularProgress({ value = 56, size = 140, stroke = 14 }) {
   );
 }
 
-export default function Dashboard() {
+export default function Dashboard({ onNavigate }: { onNavigate?: (view: string) => void }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -222,7 +228,7 @@ export default function Dashboard() {
       <div className="flex">
         {/* Desktop sidebar */}
         <aside className="hidden lg:block w-64 shrink-0 px-6 py-8 border-r border-gray-100 min-h-[calc(100vh-73px)]">
-          <Sidebar />
+          <Sidebar activeItem="dashboard" onNavigate={(view) => onNavigate?.(view)} />
         </aside>
 
         {/* Mobile sidebar drawer */}
@@ -246,7 +252,13 @@ export default function Dashboard() {
                   <X className="w-5 h-5" />
                 </button>
               </div>
-              <Sidebar onNavigate={() => setSidebarOpen(false)} />
+              <Sidebar
+                activeItem="dashboard"
+                onNavigate={(view) => {
+                  setSidebarOpen(false);
+                  onNavigate?.(view);
+                }}
+              />
             </div>
           </div>
         )}
