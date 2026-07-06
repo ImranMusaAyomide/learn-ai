@@ -8,11 +8,21 @@ import LearningRoadmap from "../component/Learningroadmap";
 import MyCourses from "../component/Mycourse";
 import Signup from "../component/Signup";
 import SelectGoal from "../component/Selectgoal";
+import Aitutor from "../component/Aitutor";
 
-type Step = "signup" | "create-account" | "goals" | "dashboard" | "learning-roadmap" | "my-courses" | "course-lesson";
+type Step = "signup" | "create-account" | "goals" | "dashboard" | "learning-roadmap" | "my-courses" | "course-lesson" | "ai-tutor";
 
 const STORAGE_KEY = "learnai-current-step";
-const VALID_STEPS: Step[] = ["signup", "create-account", "goals", "dashboard", "learning-roadmap", "my-courses", "course-lesson"];
+const VALID_STEPS: Step[] = [
+  "signup",
+  "create-account",
+  "goals",
+  "dashboard",
+  "learning-roadmap",
+  "my-courses",
+  "course-lesson",
+  "ai-tutor",
+];
 
 export default function Home() {
   const [step, setStep] = useState<Step>("signup");
@@ -54,6 +64,8 @@ export default function Home() {
         <MyCourses onNavigate={(view) => setStep(view as Step)} />
       ) : step === "course-lesson" ? (
         <CourseLesson onNavigate={(view) => setStep(view as Step)} />
+      ) : step === "ai-tutor" ? (
+        <Aitutor />
       ) : (
         <SelectGoal onContinueToDashboard={() => setStep("dashboard")} />
       )}

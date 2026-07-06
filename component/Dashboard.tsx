@@ -293,6 +293,7 @@ export default function Dashboard({ onNavigate }: { onNavigate?: (view: string) 
               </div>
               <button
                 type="button"
+                onClick={() => onNavigate?.("ai-tutor")}
                 className="hidden sm:flex items-center gap-2 bg-violet-600 hover:bg-violet-700 transition-colors text-white text-sm font-medium rounded-xl px-5 py-3 whitespace-nowrap"
               >
                 <Sparkles className="w-4 h-4" />
@@ -303,6 +304,7 @@ export default function Dashboard({ onNavigate }: { onNavigate?: (view: string) 
 
           <button
             type="button"
+            onClick={() => onNavigate?.("ai-tutor")}
             className="sm:hidden w-full flex items-center justify-center gap-2 bg-violet-600 hover:bg-violet-700 transition-colors text-white text-sm font-medium rounded-xl px-5 py-3"
           >
             <Sparkles className="w-4 h-4" />
